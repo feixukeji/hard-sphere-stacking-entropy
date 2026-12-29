@@ -1,0 +1,173 @@
+\section{Why the harmonic crystal favours FCC}\label{s:spring}
+
+Replace every contact by a spring with energy one half the
+squared contact projection. Common spring strength cancels in
+comparisons. On an open stack use free ends with their in-plane
+springs, and include the central horizontal energy once in the base
+measure. The multiplication proof of Theorem~\ref{th:layer} applies
+unchanged. Denote the limiting distances by $b_X^{\rm G}$.
+For a periodic word put
+\[
+ G(w)=\lim_k\frac1{2N}\log
+ \frac{\det(B_w^*B_w|_{\mathcal U})}{\det(B_{\F}^*B_{\F}|_{\mathcal U})},
+ \qquad E(w)=\operatorname{freq}\{w_{i-1}\ne w_i=w_{i+1}\}.
+\]
+Thus $G$ is the harmonic entropy of FCC minus that of $w$ per
+sphere, and $E$ counts runs of length at least two per step,
+with $E=0$ for constant words.
+
+\begin{theorem}[Harmonic comparison]\label{th:harm}
+For any two semi-infinite words $U,V$ starting with $+$,
+the limits from finite prefixes exist uniformly as the width and
+both lengths tend to infinity, and
+\begin{align*}
+ 0.001384 &< b_{\F}^{\rm G}<0.002181,\qquad
+ 0.000226 < b_{\HH}^{\rm G}<0.000343,\\
+ b_{\F}^{\rm G}-b_{\HH}^{\rm G}&>0.001122 .
+\end{align*}
+For every periodic stacking the limit defining $G$ exists and
+\begin{equation}\label{run}
+ G(w)\ge 0.001430\,D(w)+0.00020\,E(w).
+\end{equation}
+\end{theorem}
+
+\subsection{Elimination of a half-crystal}
+Use the three coordinates $x_j=\zeta+H_j$ at every site.
+The change of volume is the same in every stack. Write
+$p=(1,1,1)^t/\sqrt3$, $\Pi=pp^*$, and use $M=\Id-2\Pi$ also
+for the matrix of reflection in these coordinates. Negative-step
+coordinates are $-Mx$. At horizontal frequency $(X,Y)$ let
+$z=(1,e^{\ii X},e^{\ii Y})$ be the phases for the three label shifts
+on a positive step. Let $H$ be the Laplacian of the triangle with
+edge weights $|z_j-z_l|^2$. Indeed the projection along $e_j-e_l$
+is $x_l-x_j$. Before any further change of basis the spring form is
+\begin{equation}\label{energy}
+ \sum_i x_i^*H x_i+\sum_i|x_i-S_{w_i}x_{i+1}|^2,
+ \qquad S_+=\diag z,\quad S_-=M\overline{S_+}M .
+\end{equation}
+A common phase can be absorbed by scalar unitary changes along
+the chain, leaving at most a twist on the closing step.
+
+Now use the orthonormal basis given by the columns of
+$U_0=\Id-\Pi+\ii\Pi$. The matrices $H,M$ are unchanged, while
+$S_+=U_0^*(\diag z)U_0$ and $S_-=\overline{S_+}$ in this basis.
+The physical half turn acts at each frequency by negative complex
+conjugation, since $U_0^*(-M)\overline{U_0}=-1$ and the original
+field is real. Integrating one layer by completing the square
+gives the effective matrix of a half without its initial $H$,
+\begin{equation}\label{rec}
+ K(\varnothing)=0,\qquad
+ K(sW)=T_s(K(W)),\quad T_s(C)=\Id-S_s(\Id+H+C)^{-1}S_s^*.
+\end{equation}
+The maps preserve order and $0\le K\le\Id$. With $K_1=K(U)$,
+$K_2=K(V)$, the central precision matrices are
+\begin{equation}\label{central}
+ Y_{\HH}=H+K_1+MK_2M,\qquad
+ Y_{\F}=H+\overline{K_1}+MK_2M,\qquad W=\Re Y_{\HH}=\Re Y_{\F}.
+\end{equation}
+Here the base horizontal energy has been included in each precision.
+
+At a nonzero frequency $H$ has kernel $\mathbb C p$ and $S_s p$
+is not parallel to $p$. In particular $H+T_s(0)>0$.
+For a quantitative bound put $B=\sum_{j<l}|z_j-z_l|^2$ and
+$C$ equal to the sum of pairwise products of the three weights.
+Heron's formula gives $4C\ge B^2$. The nonzero eigenvalues of
+$H$ are $B\pm\sqrt{B^2-3C}$. Thus $H\ge(B/2)(\Id-\Pi)$ and
+$T_s(0)\ge (B/26)(\Id-S_s\Pi S_s^*)$, using $\|H\|\le12$.
+The sum of the two complementary projections has least eigenvalue
+$1-|p^*S_s p|\ge B/18$. It follows that $H+T_s(0)\ge cB^2$.
+By the inverse difference identity, after the first step the maps
+in \eqref{rec} contract differences in operator norm by at most
+$(1+cB^2)^{-2}$. This proves convergence for all infinite words
+uniformly off any neighbourhood of the zero frequency.
+
+The turn conjugates the precision matrix. Taking the geometric
+mean of the densities therefore replaces each $Y_X$ by $W$ in
+the quadratic exponent and leaves its normalizing prefactor
+unchanged. Gaussian integration gives, with $d\omega=dX\,dY/(2\pi)^2$
+on the phase torus,
+\begin{equation}\label{gauss}
+ b_X^{\rm G}=\int \tfrac12\log\frac{\det W}{\det Y_X}\dd\omega ,
+ \qquad
+ b_{\F}^{\rm G}-b_{\HH}^{\rm G}
+ =\int\tfrac12\log\frac{\det Y_{\HH}}{\det Y_{\F}}\dd\omega .
+\end{equation}
+Here and below a type subscript $X$ takes values $\F,\HH$.
+In a finite box the integral is a grid average. A conjugate
+pair counts twice, once for each real set of coordinates. Equivalently
+one may compute the real determinant by complexification.
+Fixing the mean displacement of the central plane removes translations.
+The horizontal zero mode then just integrates differences of layer
+means, with step matrix $\Id$ for either sign. It contributes nothing
+to the ratio. All other integrands for nonempty halves are bounded
+by $C_1(1+|\log B|)$ by the preceding estimates. The average of
+this bound inside radius $\epsilon$, omitting zero, is
+$O(\epsilon^2(1+|\log\epsilon|))$ by counting grid points in rings.
+Away from zero, arbitrary words are uniformly approximated by
+one finite family of prefixes. This proves the asserted joint,
+uniform limit, including the Riemann sums.
+
+To interpret the determinant inequality, the Hermitian matrix
+$W^{-1/2}(Y_X-W)W^{-1/2}$ is purely imaginary and skew under
+transpose. Its eigenvalues are $0,\pm x_X$ with $0\le x_X<1$.
+Thus each integrand for a distance is $-\tfrac12\log(1-x_X^2)$.
+For identical halves, $W$ preserves $\Pi$ and $\Id-\Pi$.
+In $Y_{\F}$ only the off-diagonal blocks between these spaces
+have imaginary parts, whereas in $Y_{\HH}$ only the horizontal
+block does. The loss of determinant from each coupling is
+nonnegative. Comparing the losses requires their sizes.
+Appendix~\ref{s:cert} proves the bounds in Theorem~\ref{th:harm}
+by enclosing the contributions from all continuations of each
+pair of five-sign prefixes. For the difference, the two determinants
+are compared for the same pair of prefixes before taking the minimum.
+It is the integral over the full frequency torus that has a
+uniformly positive sign.
+
+\subsection{Summing the changes}
+On each nonzero mode the periodic form can be compared with the
+open one on $k+1$ layers by first adjoining an independent identity
+block to the former. The difference has bounded rank since only
+the ends change. Both spectra lie in $[c'B^2,16]$ after decreasing
+$c'$ if needed. In fact each adjacent pair, with half the horizontal
+energy on each layer, controls the squared norm of the first
+layer times $c'B^2$ by the same Schur complement argument with
+$H/2$, and likewise the second. Summing proves the assertion,
+also with a closing twist. Hence the log determinants differ by
+$O(1+|\log B|)$ by interlacing. The changes of coordinates cancel
+between words. On the zero mode the periodic form on the complement
+of translations is again word independent.
+
+We may therefore telescope on the open stack, dividing by $kA$.
+At every change the lower word is constant, and the upper word
+is the remaining suffix normalized to start with $+$. Omitting
+a fixed number of end layers costs $o(1)$, by the integrable
+bound above. Uniform convergence then gives
+\begin{equation}\label{pergauss}
+ G(w)=\frac1n\sum_{\substack{0\le i<n\\w_{i-1}\ne w_i}}
+ (b_{\F}^{\rm G}-b_{\HH}^{\rm G})\big((w_iw_{i+j})_{j\ge0},+^\infty\big)
+\end{equation}
+for any sign period $n$. In particular $G$ exists. For HCP every
+summand compares an alternating upper half with a constant lower
+half. Using two alternating halves would measure just the first
+change in a perfect HCP stack.
+
+The table gives lower bounds on the summands in units of $10^{-6}$.
+The certificate uses ten initial plus signs below, allowing an
+arbitrary continuation.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Upper prefix & \texttt{+++} & \texttt{++-} & \texttt{+-++} & \texttt{+-+-+} & \texttt{+-+--} & \texttt{+--+} & \texttt{+---}\\
+\midrule
+Lower bound &1787&1706&1450&1435&1422&1378&1351\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain \eqref{run} we need $1430$ for a run of length one and
+$1630$ for a longer run. Pair each run in the last three columns
+with the next run. After normalization the next prefixes are
+respectively \texttt{+-++}, \texttt{++-} and \texttt{+++}.
+The first pair contributes at least $1422+1450>2860$.
+The other two pairs give at least $1378+1706$ and $1351+1787$,
+both above $3060$. The pairs are disjoint. This proves \eqref{run} and Theorem~\ref{th:harm}.
+

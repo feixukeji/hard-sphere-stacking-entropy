@@ -1,0 +1,269 @@
+\section{Both distances persist for hard walls}\label{s:positive}
+
+\begin{theorem}\label{th:positive}
+There are constants $c>0,k_0,m_0$ such that
+$b_{\F},b_{\HH}\ge c$ whenever $k\ge k_0$, both halves have at
+least $m_0$ steps and $1/30\le a\le2$. The constants are independent
+of the signs in both words.
+\end{theorem}
+
+The five gaps in \eqref{five} can vanish together. They produce
+a term of order $\omega^{-5}$ in a sine transform which is absent
+for the rotated observation. To detect this difference on the scale
+of the area we condition on the exterior of many disjoint regions.
+
+\subsection{The shortest representation by contact rows}
+Orient the upper step positively as in Section~\ref{s:upper}.
+Write $T=T_v(0)$ from \eqref{five} and let $E_*$ consist of its
+five edges. Fixed neighbourhoods lift to the ordinary packing for
+sufficiently large $k$. A row is the linear part of a gap.
+
+\begin{lemma}\label{lem:rows}
+Any set of at most seven local rows is independent. The only
+representation of $dT$ by at most five rows is \eqref{five},
+and $d(T\circ R)$ has no such representation.
+\end{lemma}
+
+\begin{proof}
+In the support of a relation the weighted edge vectors must balance
+at every vertex. Degrees are at least two, and a degree-two vertex
+joins collinear edges. Suppress such vertices. There is no straight
+cycle, and two distinct straight chains cannot join the same two
+vertices. The resulting simple graph of minimum degree three with
+at most seven edges must be $K_4$. A regular tetrahedron has
+independent incident directions. If one edge is subdivided, its
+endpoints are distance two apart and cannot have two distinct
+common unit-distance neighbours.
+
+Write $dT=Z+L_1$, where $Z=2\zeta_0-\zeta_v-\zeta_{-v}$ and
+$L_1=H_{j,0}+H_{l,0}-H_{j,v}-H_{l,-v}$. The three central sites
+need sloping rows for their vertical components. Each half used
+needs at least two rows incident to the central layer by vertical
+balance in the half, and another row since the three incoming
+directions at each outer site are independent. Thus only one half
+can be used. At most two rows remain beyond the incident ones.
+A second outer layer cannot occur, as its outermost vertices
+could not balance with these rows. With two horizontal rows in
+the first outer layer, at least two endpoints have just one
+horizontal edge, each requiring two incoming edges. This exceeds
+the budget. One horizontal row requires two incoming rows at
+each endpoint, of types fixed by the horizontal direction.
+This gives exactly the five-edge pattern of \eqref{five}.
+The vertical part fixes the centre, axis and overall coefficient.
+
+Put $L_R=L_1\circ R=-H_{j,0}-H_{l,0}+H_{j,-v}+H_{l,v}$.
+With the vertical part normalized to $Z$, the upper half gives
+$L_1$ and the lower one gives $-L_1$ in type $\HH$ or $-L_R$
+in type $\F$. These three forms are distinct from $L_R$ and the
+two lower forms differ from $L_1$, since $H_j,H_l$ are independent.
+\end{proof}
+
+\subsection{Consequences of small relative entropy}
+Suppose the theorem fails. Along a sequence with $k$ and both
+lengths tending to infinity, one type has $A b_X=o(A)$.
+Let $P$ be the full open law of this type in the chosen orientation,
+with central marginal $p$. Lift the central density
+$q=\sqrt{p(p\circ R)}/\int\sqrt{p(p\circ R)}\dd\lambda$
+to the whole stack by using the conditional law of $P$ given
+the centre. Call the lift $Q$. By $R$ symmetry of $q$,
+\begin{equation}\label{kl}
+ {\cal D}(Q\Vert P)={\cal D}(q\Vert p)=A b_X=o(A),
+\end{equation}
+where $\mathcal D$ is relative entropy. Both laws are invariant
+under horizontal translations modulo a common displacement. In
+\eqref{kl} the two divergences to $p$ and $p\circ R$ coincide,
+and their average is the negative log affinity.
+We write $QY$ for expectation under $Q$.
+
+First, $Q$ gives each horizontal gap mean $a$ and each sloping
+gap bounded mean. For the sum $S$ on any one sloping step,
+$\log P(e^{S/4})\le3A$ by varying its price from $1/2$ to $1/4$
+and using \eqref{slope}. The entropy inequality
+$tQY\le \mathcal D(Q\Vert P)+\log P(e^{tY})$ gives
+$QS\le12A+o(A)$, and horizontal translations suffice.
+
+Next let $V$ be a fixed block around the centre and $P_V$ the
+conditional law inside given all exterior data. Pin outside the
+block. For each bounded local observation $Y$ invariant under a
+common displacement, with any needed exterior data in a fixed
+neighbourhood,
+\begin{equation}\label{local}
+                         QY=Q(P_V Y)+o(1).
+\end{equation}
+Indeed take $n\ge c_V A$ horizontal translates with disjoint
+neighbourhoods and no edges between the blocks. Given the common
+exterior, $P$ is a product in the blocks. The chain rule for
+relative entropy and subadditivity of entropy bound the sum of
+expected divergences of the individual conditional marginals
+from the product factors by \eqref{kl}. Pinsker's inequality
+and Cauchy--Schwarz give $o(1)$ for the average discrepancy.
+Translation symmetry makes all the unconditional discrepancies
+equal. Repinning outside the blocks leaves the comparisons unchanged.
+
+The conditional measure $P_V$ is uniform, since \eqref{price}
+involves only the ends. For a set $E$ of at most six local edges
+well inside $V$ define $C_E$ by replacing their indicators in
+its integral by $\delta(g_e)$, retaining the original normalizing
+denominator. This includes the coarea factor. We need the bounds
+\begin{equation}\label{truncate}
+ \limsup Q\min(C_E,L)\le C(E)\quad(0<L<\infty),\qquad
+ \limsup Q\left\{\sum_{e\in\pi}g_e\le t\right\}
+       \le C_1^m t^m/m!
+\end{equation}
+for each fixed simple path $\pi$ of $m$ edges. The first constant
+is independent of $L$ and the second of the path and $m$.
+
+For any subset of $s$ separated translates, the expectation under
+$P$ of the product of their $C_E$ is bounded by $C(E)^s$.
+Conditional independence reduces this to a joint face integral.
+Use a fixed right inverse of the selected rows in each translate
+to increase their gaps from zero by independent amounts in $[0,1]$.
+On each fibre of the remaining coordinates this restores a cube
+of volume one in gap coordinates. The displacement changes are
+bounded, so relaxing finitely many incident walls by a fixed
+amount suffices, and the weight is unchanged. Concavity and
+\eqref{slope} bound the ratio of relaxed to original integrals by
+the asserted exponential in $s$.
+
+For paths the joint density at any prescribed nonnegative gap
+values is at most $C_1^{ms}$ by a related comparison. Root each
+path and at each child use its displacement component along the
+parent edge, fixing both transverse components. The map from
+these scalars to the path gaps is triangular with unit absolute
+determinant. At the prescribed gaps thicken the \emph{scalars}
+independently by $[0,1]$. This moves each vertex by at most one
+and requires bounded relaxations of $O(ms)$ walls. Integrating
+the density over the simplices gives the product estimate for
+path events, including one-edge events.
+
+For either product estimate let $Y_i$ be the translated variable
+truncated at $L$ (use $L=1$ for an indicator), with product bound
+$K^s$. The chord bound on $e^{tY_i}$ gives
+\[
+ P\exp(t\textstyle\sum_{i=1}^nY_i)
+ \le \big(1+K(e^{tL}-1)/L\big)^n .
+\]
+Apply the entropy inequality, divide by $nt$, take the limsup
+and then let $t\downarrow0$. This proves \eqref{truncate}.
+
+\subsection{Positive mass on the five faces}
+We show that some fixed sufficiently large block satisfies
+\begin{equation}\label{face}
+                    \liminf Q\min(C_{E_*},1)>0 .
+\end{equation}
+The convex hull $K$ of the five sites of \eqref{five} contains
+no other sites. Its bottom is a segment of length two and its top
+a unit edge. The only internal contacts besides $E_*$ are the two
+bottom edges.
+
+Choose a fixed face-connected patch of tetrahedra and octahedra
+in this slab covering the five sites. The slab has the usual
+tiling, with tetrahedra over triangles capped by one opposite site
+and octahedra between facing triangles. With lower limiting
+probability at least $0.9$ under $Q$, all gaps of the patch are
+bounded by a fixed constant, by the first-moment bounds. On this
+event the five displacements are bounded after subtraction of an
+infinitesimal rigid motion. Indeed the kernel on each cell consists
+of rigid motions. For a tetrahedron this follows by differentiating
+its Gram matrix. For an octahedron write the opposite vertices as
+$c_i\pm v_i$ with $c_i=0$ initially. Zero edge variations force
+the derivatives of $|v_i|^2+|v_j|^2$ and $v_i\cdot v_j$ to vanish,
+and $c_i'-c_j'$ to be perpendicular to both axes. The three
+cyclic differences are orthogonal and sum to zero. This proves
+the kernel assertion, and motions agree across a common triangular
+face. Finite dimensionality gives the bound.
+
+Keeping this rigid motion, replace the residual displacements of
+the five sites as follows. Set the three bottom horizontal parts
+to zero and the heights to $-a/2$ at the centre and zero at the
+other two sites. At the two upper sites set $x_j,x_l$ by the
+four incoming equalities and the third coordinate to zero.
+Equation \eqref{five} gives $g_0=0$. Both remaining bottom gaps
+are $a$. The correction at the five sites is bounded.
+
+To make room outside, use the monotone field
+\[
+ F(p)=\nabla_p\phi(\operatorname{dist}(p,K)),\qquad
+ \phi(t)=
+ \begin{cases} t^2/2 &0\le t\le1,\\ t-1/2&t\ge1.\end{cases}
+\]
+It is the gradient of a convex function, has norm at most one
+and vanishes on $K$. On each edge from $K$ to an outside site
+$p$, its outward projection is strictly positive by the nearest
+point inequality, uniformly over the finitely many local geometries.
+Thus adding $C_2 F$ at the first neighbours for some fixed $C_2$
+makes all edges leaving $K$ have gaps at least one.
+Let $S$ consist of the five sites and their neighbours. On all
+sites outside $K$ use the correction
+\[
+               (C_2-\operatorname{dist}_g(p,S)/2)_+ F(p),
+\]
+where path lengths use the original gaps. The coefficient changes
+by at most $g_e/2$ on an edge, so monotonicity leaves at least
+half the original gap on every edge outside $K$.
+
+By \eqref{truncate}, the limiting upper probability of a simple
+path from $S$ of length $m$ in edges and gap sum at most $2C_2$
+is at most $|S|(12C_1)^m(2C_2)^m/m!$. Fix $m$ making this less
+than $0.1$. In the absence of such a path the correction has fixed
+finite support, so the field need only be defined in a lifted
+window. Require also every original gap in that window and one
+extra ring to be larger than a small fixed $\epsilon>0$.
+The one-edge bound makes the additional loss less than $0.1$.
+The resulting local event $G_0$ has positive lower probability.
+All affected inequalities other than the five equalities now
+have a fixed margin.
+
+Take $V$ containing this window with at least ten extra rings.
+Split the correction into the part given by a fixed right inverse
+annulling the five gaps and a bounded part in their common kernel.
+Approximate the latter by a point of a finite net in that kernel
+on the fixed support, fine enough to preserve the margins.
+For a fixed net point the map in gap and kernel coordinates erases
+five bounded gap coordinates and translates the others. Fubini
+therefore gives $C_{E_*}\ge c_0 P_V(G_0)$, allowing for the number
+of net points and the bounded range of the gaps. Equation
+\eqref{local} applied to $G_0$ proves \eqref{face}.
+
+\subsection{A local sine transform}
+Let $C_6$ be the sum of $C_E$ over six-edge sets within seven
+rings of the five sites. For fixed exterior data, almost surely,
+\begin{align}
+ P_V\sin(\omega T)&=\omega^{-5}C_{E_*}+O(\omega^{-6}C_6),\notag\\
+ |P_V\sin(\omega T\circ R)|&\le C_3\omega^{-6}C_6,\qquad\omega\ge1 .
+ \label{sine}
+\end{align}
+To verify the expansion, suppose a set $J$ of equalities has
+already been imposed and the differential of the phase $T$ is
+outside their span. Choose a direction $v$ tangent to them
+with $dT(v)=1$, supported on the phase sites and the endpoints
+of the selected rows. Integrating $e^{\ii\omega T}$ by parts
+on that face gives a sum over new equalities $e$ with factors
+$\ii\,dg_e(v)/\omega$. The delta convention absorbs the normal
+lengths. Conditional sections are bounded since the end heights
+are fixed. Each step enlarges the support by at most one ring.
+The relevant new faces cannot coincide on a section of at most
+five rows, by independence of up to seven rows. Any coincident
+row would have to meet the local support and so would also be
+internal. The directions have bounded norm since there are
+finitely many local patterns.
+
+Along the branch using $E_*$ prescribe its edges in a fixed order.
+Use directions on the five sites which change just the next one
+of those five gaps, at the reciprocal of its coefficient in
+\eqref{five}. Lemma~\ref{lem:rows} permits this and shows that
+every other branch must continue to six steps. On the specified
+five-face intersection $T=0$ and the product of coefficients
+is $\ii^5=\ii$ apart from $\omega^{-5}$. For $T\circ R$ there
+is no terminating branch through five steps. Taking imaginary
+parts proves \eqref{sine}.
+
+For a lower bound replace $C_{E_*}$ by $\min(C_{E_*},1)$ and
+cap the error at two, since the sine is bounded. Cap the second
+bound likewise. For each fixed $\omega$, \eqref{truncate} now
+bounds the limsup of the expected errors by $C_4\omega^{-6}$
+with $C_4$ independent of $\omega$. By \eqref{face} and
+\eqref{local}, the limiting lower difference of the two sine
+expectations under $Q$ is strictly positive for sufficiently
+large fixed $\omega$. This contradicts the $R$ symmetry of its
+central marginal and proves Theorem~\ref{th:positive}. \hfill$\square$

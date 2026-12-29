@@ -1,0 +1,205 @@
+\section{Certificate for the determinant inequality}\label{s:cert}
+
+The two steps of the calculation are independent. We first bound
+the quadrature error for the actual functions \eqref{gauss} with
+any fixed infinite tails. At the nodes we then enclose all such
+tails in matrix order. No quadrature rule is applied to a pointwise
+extremum over words. The script \texttt{anc/verify.sh}
+at \url{https://github.com/feixukeji/hard-sphere-stacking-entropy}
+runs both checks with Python 3 and \texttt{python-flint}, and a
+C++17 compiler with IEEE binary64 arithmetic.
+
+\subsection{Angles and a spectral bound}
+Remove the common phase, permute the three labels and allow reversal
+of all phases. These operations preserve the determinants by
+\eqref{energy} and complex conjugation in the original basis.
+They reduce the integral to
+\[
+ \theta=\frac{\pi r}3(-1-u,u-1,2),\qquad z_j=e^{\ii\theta_j},
+ \qquad 0<r,u<1,\qquad d\omega=2r\dd r\dd u .
+\]
+In fact the circular gaps in increasing order start with
+$2\pi ru/3,\pi r(1-u/3)$. The six orders and two labellings
+give the Jacobian factor $12/(2\pi)^2$ on the two angle differences.
+
+For $0<r\le1.05$ and $-0.12\le u\le1.12$ we claim that the full
+infinite-chain form \eqref{energy} is at least $0.225r^2$ times
+the squared norm, and $H\ge3.06r^2(\Id-\Pi)$. It suffices to test
+vectors of finite support. Use the original basis and write
+$x_i=pt_i+y_i$ with $y_i\perp p$. Normalize the full norm to one
+and put $T=\|t\|$, $Y=\|y\|$, $Q=\|(x_i-S_{w_i}x_{i+1})_i\|$,
+$\sigma^2=B/9$. Then
+\[
+ \|(\Id-\Pi)S_s p\|=\sigma,\quad \sigma T\le Q+2Y,\quad
+ \text{energy}\ge Q^2+4.5\sigma^2Y^2 .
+\]
+For $r\ge0.4$, interval evaluation on squares of side $0.01$ gives
+\[
+ \sigma^2>0.68r^2,\qquad
+ \frac{\sigma^2}{1+4/(4.5\sigma^2)+1/4.5}>0.225r^2 .
+\]
+The script evaluates $\sigma^2$ as the sum of $4\sin^2(\pi rv/6)/9$
+over $v=2u,3+u,3-u$, with multiplicities. Cauchy--Schwarz applied to $Q+2Y$ proves the claim.
+
+For $r<0.4$ put $\Theta=\diag\theta$, $s_0=\|\Theta p\|$ and
+$b=\ii\Theta p/s_0$. We have $1.48r\le s_0\le1.8r$,
+$\|\Theta\|\le2.23r$ and $\sigma\ge0.86s_0$ by the chord bound.
+For both signs,
+\[
+ \Re b^*(S_s-\Id)p\ge0.86s_0,\qquad
+ |p^*(S_s-\Id)p|\le s_0^2/2 .
+\]
+Indeed $\sin x/x\ge0.86$ on the angle range, $\sum\theta_j=0$,
+and $Mb=b$, $Mp=-p$. Projection onto $p$ gives
+$\|(t_i-t_{i+1})_i\|\le Q+1.62r^2T+2.23rY$.
+Pair the projection of the residual onto $b$ with $t_{i+1}$.
+Move the first difference of $y$ onto $t$ by summation by parts
+and use $\|S_s-\Id\|\le2.23r$ to get
+\[
+ 0.86s_0 T^2\le(Q+2.23rY)T+Y(Q+1.62r^2 T+2.23rY).
+\]
+Energy below $0.225r^2$ would give $Y<0.176$, $Q<0.475r$,
+contradicting this inequality with $T^2=1-Y^2$.
+
+\subsection{Analytic continuation and the product rule}
+Set $\tau=20/33$, $\rho=7/4$. On
+$[\tau^{j+1},\tau^j]\times[0,1]$, $0\le j<17$, continue one
+variable at a time to its Bernstein ellipse of parameter $\rho$.
+The semiaxes on $[-1,1]$ are $c=(\rho+\rho^{-1})/2$ and
+$b=(\rho-\rho^{-1})/2$. For $t=(1-\tau)/(1+\tau)$,
+\[
+ \frac{|\Im r|}{\Re r}\le \frac{tb}{\sqrt{1-c^2t^2}}<0.151,
+ \quad |\Im u|\le b/2<0.295,\quad
+ 0.94\tau^{17}\le\Re r\le1.032 .
+\]
+The real coordinates lie in the preceding range. Continue adjoints
+by opposite phases and the horizontal weights by $2-2\cos(\theta_j-\theta_l)$.
+The loss in the Hermitian part relative to the energy at the
+real coordinates is at most
+\[
+ \frac{6(\cosh(\pi L\delta a/3)-1)}{3.06a^2}
+ +\frac{2(\cosh(\pi S\delta a/3)-1)}{0.225a^2}<0.88 ,
+\]
+where $(\delta,L,S,a)$ is $(0.151,4,2,1.032)$ radially and
+$(0.295,2,1,1)$ angularly. Indeed the horizontal perturbation
+annihilates $p$ and is bounded using the unweighted triangle
+Laplacian of norm three. The two off-diagonal shifts contribute
+the second term. The bounds on the imaginary parts of the phase differences
+and the phases are $\pi L\delta\Re r/3$ and $\pi S\delta\Re r/3$,
+respectively.
+The power series of $\cosh$ allows replacing $\Re r$ in the
+relative bound by its upper endpoint $a$.
+
+The full operator, either exterior restriction and their adjoints
+therefore have real part at least
+$\mu=0.12\cdot0.225(0.94\tau^{17})^2$.
+They are invertible with inverse norm at most $1/\mu$.
+The central Schur complements are analytic and have the same
+lower bound on their real part by inserting the eliminating
+vector. On the real axis these are \eqref{central}, as follows
+by taking finite Dirichlet sections with the centre prescribed.
+The minima converge to the infinite minimum by density of finitely
+supported fields. The finite recursion \eqref{rec} starts at
+$\Id$ in this case and has the same limit by contraction. The norm is at
+most $32+16/\mu$ since the central diagonal block has norm at
+most 32 and each coupling to the exterior has norm at most four
+(the imaginary phases are below $0.32$ in modulus).
+Continue $W$ by averaging $Y_X(z)$ with $\overline{Y_X(\bar z)}$
+in the complex variable $z$. The same bounds hold. The logarithms
+of the eigenvalue moduli lie between $-25$ and $25$ and their
+arguments in $(-\pi/2,\pi/2)$. Using traces of principal matrix
+logarithms, each half log ratio in \eqref{gauss} is analytic
+and bounded in modulus by 100.
+
+Use $n_j=\max(10,26-j)$ Gauss--Legendre points in each variable.
+For an analytic function of bound $M$ on the ellipse, the error
+in an interval average is at most $4M\rho^{-2n_j}/(1-\rho^{-1})$.
+Indeed expand under $x=(z+z^{-1})/2$ in a Laurent series.
+The coefficients at $\pm m$ have modulus at most $M\rho^{-m}$.
+Truncate at $2n_j-1$, combine opposite powers and use polynomial
+exactness and positivity of the weights. The two errors add.
+Including $2r$ gives total error at most
+\[
+ \sum_{j=0}^{16}\tau^{2j}(1-\tau)\,210
+ \frac{8\rho^{-2n_j}}{1-\rho^{-1}} <1.82\cdot10^{-8}.
+\]
+On the real square the spectra of $Y_X,W$ lie in $[0.225r^2,14]$.
+The omitted integral below $r_0=\tau^{17}$ is at most
+$1.5r_0^2(1+\log(14/(0.225r_0^2)))<1.341\cdot10^{-6}$.
+We allow $1.6\cdot10^{-6}$ per distance and twice this for a difference.
+
+\subsection{Enclosing all continuations at a node}
+Starting from $0,\Id$, iterate real lower and upper bounds
+$\max(32,\lfloor5/r\rfloor)$ times, using the stored $r$.
+At the lower end $A$ form $Y=T_+(A)$, $D=(Y-\bar Y)/2$
+and replace $A$ by $\Re Y-|D|$. At the upper end use the plus
+sign. This encloses both signs by monotonicity and conjugation.
+The eigenvalues of $D$ are $0,\pm n$, $n^2=\sum_{i<j}|D_{ij}|^2$,
+so $|D|=D^2/n$ for $n>0$. One can always use $n\Id$ as an
+upper bound instead. Each inverse is checked for positivity.
+Prepend the prescribed signs by \eqref{rec} at both ends of the
+interval. For two five-sign prefixes starting with $+$ there are
+136 unordered pairs. Interchange of halves preserves the two
+determinants by conjugation with $M$ and, for $\F$, complex
+conjugation. For \eqref{pergauss} we separately use a five-sign
+prefix against ten plus signs.
+
+Given bounds $A_0\le Y_X\le A_1$, the number $x_X$ in
+Section~\ref{s:spring} is the least $t\in[0,1]$ with
+$(1+t)\overline{Y_X}-(1-t)Y_X\ge0$, by congruence with $W^{-1/2}$.
+For an upper bound use $V=\bar A_0,U=A_1$ in place of
+$\overline{Y_X},Y_X$, and for a lower bound use $\bar A_1,A_0$.
+For $p=1+t,q=1-t$, $d=\det V,e=\det U$,
+$s=d\tr(V^{-1}U),h=e\tr(U^{-1}V)$, test the signs of
+\[
+ 3pd-qs,\qquad 3p^2d-2pqs+q^2h,\qquad
+ p^3d-p^2qs+pq^2h-q^3e .
+\]
+These are $d$ times the elementary symmetric functions of the
+eigenvalues of $p\Id-qV^{-1/2}UV^{-1/2}$. All positive implies
+positivity by the real roots of the characteristic polynomial.
+One negative excludes positive semidefiniteness. Bisect 21 times,
+keeping certified endpoints if the signs are inconclusive.
+For $x<0.85$ sum the positive series of
+$\operatorname{arctanh}(x^2/(2-x^2))$ with remainder bounded by
+$t^{2m+1}/(1-t^2)$ after $m$ terms at argument $t$. For larger
+bounds use $0,40$ from the real spectral estimate.
+
+\paragraph{Arithmetic and results.}
+\texttt{bounds.py} uses Arb at 140 bits and verifies relative error
+below $2\cdot10^{-16}$ for every stored coordinate and positive
+weight at the 5916 nodes. \texttt{harmonic.cpp} assigns relative
+radius $3\cdot10^{-16}$. All subsequent operations use binary64
+rounding to nearest without contraction or reassociation.
+For balls $x\pm e,y\pm f$ the provisional radii for addition,
+multiplication and positive reciprocal are $e+f$,
+$(|x|+e)f+e|y|$ and $e/(x\,l)$ with verified lower endpoint
+$l>10^{-40}$. To each add $2\cdot10^{-16}$ times the absolute
+new centre and $10^{-90}$, then multiply by $1+5\cdot10^{-15}$.
+Indeed a centre operation costs at most $1.12\cdot10^{-16}$
+relative to the result plus $10^{-300}$. The radii use fewer
+than ten noncancelling operations along any path, with reciprocal
+denominator above $10^{-80}$. Endpoints are widened by
+$10^{-15}(|x|+e+10^{-70})$. Square roots use both nonnegative
+endpoints with $10^{-15}$ times the sum of the roots added to
+the width. The sine and cosine series through degrees 29 and 28
+on $[-2.1,2.1]$ have errors below $10^{-21}$.
+
+Inverses use cofactors and leading principal minors. When resetting
+a real symmetric bound to its centre, shift its diagonal outwards
+by the maximum row sum of radii times $1+10^{-9}$ plus
+$2\cdot10^{-14}$. This covers summation and the diagonal rounding
+for checked diagonal moduli below three and shifts below $10^{-5}$.
+The weighted sums before quadrature errors satisfy
+\[
+ 0.00138625<F<0.00217913,\quad
+ 0.00022831<H<0.00034054,\quad F-H>0.00112590 .
+\]
+Here $F,H$ stand for the two quadrature sums for each prefix pair.
+Against ten plus signs the lower bounds in the order of the
+table in Section~\ref{s:spring}, in units of $10^{-7}$, are
+\[
+ 17904,\quad 17095,\quad 14538,\quad 14385,\quad
+ 14254,\quad 13813,\quad 13548 .
+\]
+Subtracting the error allowances above gives the quoted bounds.

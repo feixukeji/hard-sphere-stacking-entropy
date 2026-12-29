@@ -1,0 +1,88 @@
+\section{Sampling a single change of stacking}\label{s:mc}
+
+Table~\ref{tab:data} gives finite-volume estimates for hard walls
+at $a=1$. The upper and lower words both start with $+$ as in
+\eqref{f}. Each column is normalized by the number of sites in
+one plane. These are single changes with free outer layers,
+including their horizontal contacts. The simulation and the
+estimator are supplied in \texttt{anc/sampling/}.
+
+\begin{table}[ht]
+\centering
+\caption{Monte Carlo estimates in units of $10^{-3}$ per planar
+site on a $k\times k$ torus. Parentheses give one estimated standard
+error in the last digits, from the sample standard deviation of
+20 chain estimates divided by $\sqrt{20}$. The difference is
+estimated within each chain.}\label{tab:data}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+$k$ & $U$ & $V$ & $b_{\F}$ & $b_{\HH}$ & $b_{\F}-b_{\HH}$\\
+\midrule
+3 & \texttt{+} & \texttt{+} & 7.220(149)&1.653(33)&5.567(134)\\
+3 & \texttt{++} & \texttt{++} &2.956(65)&1.072(24)&1.885(70)\\
+3 & \texttt{+++} & \texttt{+++} &2.256(48)&1.033(33)&1.222(60)\\
+4 & \texttt{+++} & \texttt{+++} &2.889(58)&1.530(48)&1.359(79)\\
+4 & \texttt{+-+} & \texttt{+-+} &2.450(64)&1.333(31)&1.117(65)\\
+4 & \texttt{+-+} & \texttt{+++} &2.661(61)&1.408(49)&1.253(83)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To estimate both distances without fitting a density, allow each
+half independently to take either orientation. Sum the four
+unnormalized weights with equal coefficients. The central law
+$\pi$ is then proportional to $\cosh P\cosh Q\dd\nu$ in the
+notation of \eqref{odd}. Conditional on the centre the two signs
+are independent with means $\alpha=\tanh P$ and $\beta=\tanh Q$.
+By summing the weights with like and unlike signs we obtain
+\[
+ m=\E_\pi\alpha\beta,\quad d=\E_\pi\sqrt{(1-\alpha^2)(1-\beta^2)},
+ \qquad
+ b_{\F}=\frac1A\log\frac{1-m}{d},\quad
+ b_{\HH}=\frac1A\log\frac{1+m}{d}.
+\]
+
+A sweep updates one coordinate at a time in the incoming coordinates
+$\zeta+s H_j$, then updates the height alone. The conditional laws
+are uniform on feasible intervals, with an exponential tilt on the
+last layer from \eqref{price}. The centre uses positive-step
+coordinates. We subtract its mean from the whole configuration to remove
+translations, transforming the subtracted vector to each half's
+orientation. Each coordinate update on the quotient can also be
+read with a temporary pin at a different site. For a turn, propose
+the other orientation with a uniform horizontal lattice shift.
+Keep horizontal displacements in each half and each site's excess
+height above the minimum allowed by its three incoming contacts.
+Reconstructing heights outwards is triangular with unit Jacobian.
+If the sum of terminal heights in outward $\zeta$ units changes
+by $s$, choose the proposal with probability $(1+e^{3s/2})^{-1}$.
+This gives the required weight ratio. We record the conditional
+mean of the sign in this two-way choice.
+
+Each chain discards 500 sweeps and records 400 centres for $k=3$
+or 260 for $k=4$. The spacings in full sweeps are
+$45,60,75,80,80,80$ in table order. We hold each recorded centre
+fixed for 16 additional blocks of updates of the halves, with
+$36,64,96,200,240,200$ sweeps per block, respectively. For $m$ we multiply the two sign averages. For $d$ expand
+each square root as $1-x^2/2-x^4/8-x^6/16-5x^8/128$ through
+degree eight. Estimate a power of degree
+$j$ by averaging products over all sets of $j$ nonadjacent block
+means within that half. This reduces the bias from squaring noisy
+averages. For example, for $k=4$ and two constant words direct
+substitution gives $3.358,1.999$ in table units. The block method
+through degree four gives $2.884,1.524$. The difference cancels
+$d$ exactly. The errors in the table exclude initialization bias,
+residual dependence in the block products, truncation, nonlinear
+estimation bias and finite-size effects.
+
+For comparison, evaluating \eqref{rec}--\eqref{gauss} on the same
+finite grids with three positive steps on either side gives the
+harmonic pairs $(1.340,0.190)$ and $(1.618,0.231)$ for $k=3,4$.
+The hard-wall hexagonal term is appreciably larger in these samples.
+The difference is positive in all six rows and changes substantially
+with depth. The results give no uniform estimate of its sign.
+For the pure hard core the sufficient condition in
+\cite[Theorem 1.1(c)]{sun} for FCC is $\Gamma_{\F}<0$. By
+Theorem~\ref{th:bulk} it would suffice to bound the limiting sum
+at $a_w$ below by a positive constant times $D(w)$ for every
+periodic word. That comparison remains open.

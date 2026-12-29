@@ -1,0 +1,219 @@
+\section{A uniform upper bound for hard walls}\label{s:upper}
+
+Return to the inequalities \eqref{gaps}. For either reference
+$X$ and competitors of arbitrary finite period put
+\[
+ d_{\F}(w)=D(w),\qquad d_{\HH}(w)=1-D(w),\qquad
+ \Gamma_X=\sup_{d_X(w)>0}\frac{J_*(w)-J_*(X)}{d_X(w)}.
+\]
+
+\begin{theorem}\label{th:upper}
+For either type, uniformly over nonempty halves of arbitrary
+lengths and $1/30\le a\le 2$,
+\[
+ b_X\le 5.51843+o(1)\quad(k\to\infty).
+ \qquad\text{Consequently}\qquad
+ \max(\Gamma_{\F},\Gamma_{\HH})<5.519 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:step}
+For spheres of diameter one take a pair potential infinite below
+one, equal to $\kappa\,k_BT$ on $|d-2h|<\Delta$, and zero elsewhere,
+where $0<\Delta<\sqrt3-2h$. At every sufficiently large fixed
+activity, $\kappa=5.519$ suffices for a Gibbs state with FCC symmetry
+and $\kappa=-5.519$ suffices for one with HCP symmetry, with the
+same symmetry for its intensity.
+\end{corollary}
+
+\begin{proof}[Deduction of the corollary]
+Theorem 1.1(a) of \cite{sun} requires
+$\kappa>\max(0,\Gamma_{\F})$ for FCC. Part (b) requires
+$-\kappa>\max(0,\Gamma_{\HH})$ for HCP. A pair at distance $2h$
+occurs across a hexagonal layer, once per planar site. These two
+applications use different denominators in the entropy bound.
+\end{proof}
+
+\subsection{The degrees of freedom changed by the turn}
+For the proof of Theorem~\ref{th:upper} take $\varphi=f_{\HH}$ or
+$\varphi=f_{\F}\circ R$, so the upper step is always positive.
+In this section absorb the central horizontal indicator into $\varphi$.
+Split the pinned displacement as $u=x+y$ where $Rx=x$ and $Ry=-y$.
+The horizontal part $y_h$ is even as a function of position and
+the height $y_z$, in $\zeta$ units, is odd. For each nontrivial pair
+$\{r,-r\}$ take the three coordinates $e\cdot y_h,f\cdot y_h,y_z$
+at one representative. Each nonzero fixed site of the turn gives two
+horizontal coordinates. There are at most four fixed sites.
+Use the complementary coordinates for $x$ and drop the constant
+Jacobian from both partition functions. Put $V_0=\int\varphi(x,0)\dd x$.
+The mean of $y$ is zero since the average over translated and
+repinned fields vanishes. Concavity of the log section integral gives
+\begin{equation}\label{jent}
+ \log Z_X\le\log V_0+\hc(y).
+\end{equation}
+
+For identically distributed nonnegative variables $L,L'$ with
+log-concave joint law, $\E|L-L'|\le\E L$. Indeed the joint survival
+function at $(t,t)$ is at least the geometric mean of its values
+at $(2t,0)$ and $(0,2t)$ by log concavity. Integration gives
+$\E\min(L,L')\ge \E L/2$. Also $\Var L\le(\E L)^2$ since the
+survival function $S$ satisfies $S(s+t)\le S(s)S(t)$, which can
+be integrated in $s,t\ge0$. The horizontal contact projections of
+$y_h$ are half differences of two translated gaps of mean $a$.
+Thus each has absolute first moment at most $a/2$.
+
+The vertical estimate must allow either lower triangle. We use
+only the upper one. For $j\ne l$, $v=e_j-e_l=d_l-d_j$, and
+$x_j=\zeta+H_j$ as before, define
+\begin{equation}\label{five}
+ \begin{split}
+ T_v(r)&=a+x_j(r)+x_l(r)-x_j(r+v)-x_l(r-v)\\
+       &=g_0-s_1+s_2+s_3-s_4 .
+ \end{split}
+\end{equation}
+Here $s_1,s_2$ are the incoming sloping gaps of types $j,l$
+at the upper site labelled $r-e_j$, and $s_3,s_4$ those at
+$r-e_l$. The gap joining the two upper sites is $g_0$.
+The identity follows by cancelling the upper displacements.
+Write $\Delta_v u(r)=2u(r)-u(r+v)-u(r-v)$ and let
+$L=\tfrac13\sum_v\Delta_v$ over the three unoriented axes.
+If $m$ is the remaining index, the horizontal part of $T_v$ is
+\[
+ -\tfrac12 d_m\cdot\Delta_v u_h(r)
+ +\tfrac12 v\cdot\big(u_h(r+v)-u_h(r-v)\big).
+\]
+Take the odd part in position, then average over the axes. By
+\eqref{slope} and the half-difference estimate, the result has
+absolute first moment at most $(a+8)/2$ at each site. The second
+horizontal term after this operation is a known function $D_0 y_h$
+of the even field. The first is the odd part of
+$C_0u_h=-\sum_v d_m\cdot\Delta_v u_h/6$.
+
+We bound this last term by a mean square estimate. Use $p_1,p_2,p_3$
+for the three multipliers $|z_j-z_l|^2$, with $B,C$ their sum and
+sum of pair products as in Section~\ref{s:spring}. The squared
+norm of the symbol of $C_0$ is $(B^2-3C)/108\le B^2/432$.
+In orthonormal physical coordinates the horizontal Gram matrix
+$\sum p_i v_i v_i^t$ has trace $B$ and determinant $3C/4$, hence
+least eigenvalue at least $B/4$. Since $B=9-|\sum z_j|^2\le9$,
+Parseval gives
+\[
+ \sum_r |C_0u_h(r)|^2\le \tfrac1{12}
+ \sum_{r,v}|v\cdot(u_h(r+v)-u_h(r))|^2 .
+\]
+Each summand on the right has mean at most $a^2$ before the
+factor $1/12$. Translation invariance and Cauchy--Schwarz bound
+the absolute first moment of $C_0u_h$, and also of its odd part,
+by $a/2$. We have proved
+\begin{equation}\label{vz}
+ \E|(Ly_z+D_0 y_h)(r)|\le (2a+8)/2 .
+\end{equation}
+The horizontal correction is harmless in the entropy of $y_z$
+conditional on $y_h$. Using a cancellation between opposite halves
+instead would require matching projected triangles.
+
+\subsection{Entropy and volume on the layer}
+Let $C_h$ map the independent horizontal coordinates of $y$ to
+all $3A$ horizontal contact projections. Put
+\[
+ d_h=\int\log C\dd\omega,\qquad d_z=\int\log(B/3)\dd\omega .
+\]
+The two Jacobians satisfy
+\begin{equation}\label{dets}
+ A^{-1}\log\det(C_h^t C_h)=\log2+d_h/2+o(1),\qquad
+ A^{-1}\log\det(L|_{\rm odd})=d_z/2+o(1).
+\end{equation}
+Indeed in the two lattice projection coordinates the full horizontal
+Gram symbol is $\diag(p_1,p_2)+p_3(1,-1)^t(1,-1)$ after ordering
+the axes. The vertical symbol is $B/3$. Each real parity takes
+one copy per opposite frequency pair, up to boundedly many fixed
+frequencies. Passing from the pinned even field to the orthogonal
+complement of constants affects at most two singular values by
+a polynomial factor, since the inverse subtracts the value at
+the pin and has norm at most $1+\sqrt A$. Each paired horizontal
+coordinate contributes $\sqrt2$ to orthonormal volume. The vertical
+input and output use the same normalization. The Riemann sums
+converge by the logarithmic bound at zero used in \eqref{gauss}.
+
+Let $d=\dim y_h=A+O(1)$ and write the nonzero rows of
+$C_h(C_h^t C_h)^{-1/2}$ as $\sqrt{c_i}\,v_i^t$ with $|v_i|=1$.
+Thus $\sum c_i v_i v_i^t=1$. Apply the geometric Brascamp--Lieb
+inequality \cite[Section 2]{bcct} to the densities
+$\sqrt{c_i}\,a^{-1}\exp(-2\sqrt{c_i}|t|/a)$.
+The integral of their product on the projections $v_i^t z$,
+with powers $c_i$, is at most one. Taking its negative log
+expectation at $z=(C_h^tC_h)^{1/2}y_h$ gives
+\[
+ \hc(y_h)\le d(1+\log a)-\tfrac12\sum_i c_i\log c_i
+                     -\tfrac12\log\det(C_h^t C_h).
+\]
+Here $-\sum c_i\log c_i\le d\log(3A/d)$. For \eqref{vz} use
+the scalar bound $\hc(X)\le 1+\log(2\E|X|)$ on each representative
+after the triangular change $(y_h,y_z)\mapsto(y_h,Ly_z+D_0 y_h)$.
+By \eqref{dets},
+\begin{equation}\label{ent}
+ \frac{\hc(y)}A\le1+\log a+\tfrac12\log(3/2)-d_h/4
+                  +\tfrac12\big(1+\log(2a+8)-d_z\big)+o(1).
+\end{equation}
+
+We next restore $y$ to the zero section to lower bound $Z_*$.
+Set $\rho=a/10$ and $\ell=7\rho/9+1/6$. Increase the horizontal
+offset on the chosen layer only to $a+4\rho$. At each pair put
+back independently
+\[
+ \max_{v=e,f,f-e}|v\cdot y_h|\le2\rho,\qquad
+ |y_z|\le\ell-\max_j |d_j\cdot y_h|.
+\]
+The horizontal hexagon has area $12\rho^2$ in lattice projection
+coordinates. Write $t$ for the range of the three $d_j\cdot y_h$.
+In each ordering the middle value $s$ lies in $[-t/3,t/3]$,
+with $0\le t\le 2\rho$ and constant area Jacobian in $(s,t)$.
+The largest absolute value is $(t+|s|)/2$, of mean $7\rho/9$
+and maximum $4\rho/3\le\ell$. Hence the restored volume per pair
+is $4\rho^2$. The fixed sites cost $O(1)$ in the logarithm.
+Each central horizontal gap changes by at most $4\rho$. Translating
+each half outwards by $\ell$ in its own height coordinate
+accommodates both $x+y$ and $x-y$. The cost in \eqref{price}
+for the two halves together is $3A\ell$ in the logarithm.
+Thus the enlarged geometric-mean integral is at least
+$V_0 e^{-3A\ell}(4\rho^2)^{A/2}\exp(-O(1))$.
+
+The enlarged $Z_*$ is at most $(1+4\rho/a)^{2(A-1)} Z_*$.
+Indeed remove the central horizontal indicator and integrate
+the central heights in $g_*$. The resulting function of the
+horizontal field is log concave, and invariant under lattice
+translations followed by repinning. The average of this orbit
+is zero. Thus the function has a maximum at zero, and shrinking
+the enlarged domain radially back to the original one can only
+increase its values. This proves the bound by change of variables.
+Together with \eqref{jent} we get
+\[
+ b_X\le \hc(y)/A-\log(2\rho)+3\ell+2\log(7/5)+o(1).
+\]
+
+For explicit constants put
+\[
+ L_0=\log(3/2)+\frac4\pi\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}.
+\]
+The arithmetic-geometric mean inequality on the three pair sums
+$p_i+p_j$ gives $\int\log B\dd\omega\ge L_0$. In fact any two
+phase differences are independent uniform angles. Integrating
+$\log(p_1+p_2)$ first in one angle gives
+$2\operatorname{arsinh}(|\sin(X/2)|)$ by factoring
+$2+p_1-2\cos Y$ as a constant times $|1-be^{\ii Y}|^2$, $0<b<1$
+off zero. The remaining integral follows by integrating
+$\frac{d}{dt}\int_0^{\pi/2}\operatorname{arsinh}(t\sin s)\dd s
+=\arctan(t)/t$ from zero to one. Since $4C\ge B^2$,
+$d_h\ge 2L_0-\log4$ and $d_z\ge L_0-\log3$.
+Using $a\le2$ in \eqref{ent} gives the upper bound, up to $o(1)$,
+\[
+ 1+\log5+\tfrac12\log(3/2)-\tfrac14(2L_0-\log4)
+ +\tfrac12(1+\log12-L_0+\log3)+\tfrac{29}{30}+2\log(7/5)
+ <5.51843.
+\]
+The first 100 terms of the alternating sum suffice. All errors
+here depend only on $k$ in the given offset interval.
+In \eqref{bulk}, $b_{\HH}$ bounds the possible gain against FCC,
+and $b_{\F}$ the gain against HCP. Drop the nonnegative reference
+distance and use $a_w$ before taking the supremum over periods.
+This proves Theorem~\ref{th:upper}. \hfill$\square$

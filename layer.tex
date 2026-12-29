@@ -1,0 +1,283 @@
+\section{A change of stacking at one layer}\label{s:layer}
+
+Let $e,f$ be unit vectors making an angle of $60^\circ$ and $n$ a
+unit normal. Write
+\[
+ T=\Z e+\Z f,\quad (e_0,e_1,e_2)=(0,e,f),\quad
+ q=(e+f)/3,\quad d_j=q-e_j,\quad h=\sqrt{2/3}.
+\]
+We take the sphere diameter to be one. The origin of the next layer
+is displaced by $hn+s q$, where the sign $s$ is the next letter
+of the stacking word. The three upward contacts are $hn+s d_j$.
+Equal consecutive signs give a cubic layer, opposite signs a
+hexagonal layer. Use $T/kT$ for the horizontal labels of each
+layer and put $A=k^2$.
+
+Write $u=(u_h,u_z)$ for a displacement and put $\zeta=h u_z$,
+$H_j=d_j\cdot u_h$. The linear gaps on a horizontal edge and on
+a step of sign $s$ are respectively
+\begin{equation}\label{gaps}
+\begin{split}
+ g_{i,r,v}&=a+v\cdot(u_{h,i,r+v}-u_{h,i,r}),\qquad v=e,f,f-e,\\
+ g_{i,r,j}&=(\zeta+sH_j)_{i+1,r-s e_j}-(\zeta+sH_j)_{i,r}.
+\end{split}
+\end{equation}
+We require $g\ge0$. The offset $a>0$ is common to all layers.
+A constant offset on each sloping step can be absorbed in successive
+vertical translations on an open stack. On $m$ steps use the weight
+\begin{equation}\label{price}
+ \exp\left(-\tfrac12\sum_{\rm sloping}g\right)
+ =\exp\left(-\tfrac32\sum_r(\zeta_{m,r}-\zeta_{0,r})\right).
+\end{equation}
+Indeed $\sum_j d_j=0$. The end heights are integrated. We keep
+the price for $a$ separate. Volumes use physical displacement
+coordinates with one site fixed at zero to remove translations.
+Repinning has absolute Jacobian one, as is seen by subtracting the
+new pinned displacement from all the others.
+
+\subsection{Integrating out the two halves}
+At the chosen layer pin the origin and denote Lebesgue measure on
+the remaining sites, restricted by its horizontal gaps, by $d\lambda$.
+For a nonempty word $W$ let $\Psi_W(u)$ be the integral above a
+prescribed layer $u$, using \eqref{price} on all its steps. Include
+the horizontal constraints of each added layer, including the last.
+The starting layer's horizontal constraints occur only in $d\lambda$.
+
+These integrals are positive and finite. To see boundedness at
+bounded total sloping gap, first note that each horizontal gap
+is at most $ka$ by summing on a line. On a nonconstant horizontal
+Fourier mode at least two of the three differences have multipliers
+of modulus at least $2\sin(\pi/k)$. Their directions are independent.
+Thus horizontal fluctuations about layer means are bounded by a
+polynomial in $k$ times $a$. The three sums of sloping gaps on a
+step determine the difference of the mean displacements. Individual
+sloping gaps now bound vertical differences along sloping edges,
+which form a connected graph on two adjacent layers. Following
+paths gives a polynomial bound in $k,m$ times $1+a+\sum_{\rm sloping}g$
+after pinning. This proves integrability with all polynomial moments.
+For prescribed starting data one may raise each new layer to
+obtain strict inequalities. The open law and the half integrals are log concave by Pr\'ekopa's theorem \cite{pre}.
+
+On the chosen layer define three commuting involutions
+\[
+ Mu(r)=(u_h(r),-\zeta(r)),\qquad
+ Ru(r)=(-u_h(-r),\zeta(-r)),\qquad I=RM,
+\]
+where the vertical coordinate on both sides is $\zeta$.
+Thus $M$ is reflection in the layer, $R$ the horizontal half turn
+and $I$ spatial inversion. Each fixes the pin, permutes the horizontal inequalities and
+preserves volume. For $R$ the edge from $r$ to $r+v$ is read
+from $-r-v$ to $-r$, with the horizontal displacements negated. Applying $R$ throughout
+a half gives $\Psi_{-W}=\Psi_W\circ R$.
+
+Read the words $U,V$ outwards from the layer, reflecting the lower
+half upwards by $M$. Reading down reverses the order and negates
+the upward signs. At a hexagonal layer the outward first signs agree.
+We take both positive by a common rotation. Turning the top alone
+then gives the cubic case. Put
+\begin{equation}\label{f}
+ f_{\HH}=\Psi_U(\Psi_V\circ M),\qquad
+ f_{\F}=(\Psi_U\circ R)(\Psi_V\circ M),\qquad
+ Z_X=\int f_X\dd\lambda,\qquad p_X=f_X/Z_X .
+\end{equation}
+In particular the two prices at the starting layer cancel in the
+product. Using natural logarithms, define the Bhattacharyya distance
+\cite{bh} per planar site by
+\[
+ b_X=-A^{-1}\log\int\sqrt{p_X(p_X\circ R)}\dd\lambda ,
+ \qquad X=\F,\HH .
+\]
+
+\begin{theorem}[Layer formula]\label{th:layer}
+For every pair of finite nonempty words starting with $+$,
+\begin{equation}\label{identity}
+ A^{-1}\log(Z_{\F}/Z_{\HH})=b_{\F}-b_{\HH},\qquad b_X\ge0 .
+\end{equation}
+If $U=V$, the image in $b_{\F}$ can equally be taken under $M$,
+and that in $b_{\HH}$ under $I$.
+\end{theorem}
+
+\begin{proof}
+Multiplication gives the same four factors in either order,
+\[
+ g_*=\sqrt{f_{\F}(f_{\F}\circ R)}=\sqrt{f_{\HH}(f_{\HH}\circ R)},
+ \qquad Z_*=\int g_*\dd\lambda,\qquad A b_X=\log(Z_X/Z_*).
+\]
+Cauchy--Schwarz gives $Z_*\le Z_X$. For equal halves, $f_{\F}$
+is invariant under $I$ and $f_{\HH}$ under $M$.
+\end{proof}
+
+These substitutions use the equality of the two words. For
+different halves there is no such symmetry in general. Both
+distances in \eqref{identity} then use $R$.
+
+For a signed version, let $P,Q$ be the odd parts under $R$ of
+$\log\Psi_U$ and $\log(\Psi_V\circ M)$, respectively.
+With $d\nu=g_*\,d\lambda/Z_*$,
+\begin{equation}\label{odd}
+ A b_{\F}=\log\E_\nu e^{Q-P},\qquad A b_{\HH}=\log\E_\nu e^{Q+P}.
+\end{equation}
+If $\nu_{s,t}$ has density proportional to $e^{sP+tQ}$ relative
+to $\nu$, it follows that
+\[
+ b_{\F}-b_{\HH}=-\frac{1}{2A}
+ \int_{[-1,1]^2}\Cov_{\nu_{s,t}}(P,Q)\dd s\dd t .
+\]
+Indeed integrate the mixed derivative of the log normalizer and
+pair opposite corners by $R$. Raising the whole upper half by the
+largest change of an input $\zeta+sH_j$ in absolute value shows
+that the log integrals are Lipschitz for fixed $A$. The four corner
+weights together dominate every intermediate weight, justifying
+differentiation. Thus opposite responses of the halves to a turn,
+in the sense of a negative average covariance, favour the cubic layer.
+
+\subsection{Periodic stacks and the common strain}\label{s:period}
+Let $w$ be periodic. Use $k$ a multiple of six and of a period
+that closes the layer positions modulo $T$. Repeating a sign period
+three times suffices for closure. On $k$ periodic layers put $N=k^3$,
+let $B_w u$ be the array of contact projections in \eqref{gaps}
+with $a=0$, and use the Euclidean subspace $\mathcal U=\{\sum u=0\}$.
+For the array $c(a,b)$ of horizontal offsets $a$ and sloping offsets
+$b$, define
+\begin{align}
+ F_k(w,a,b)&=\log|\{u\in\mathcal U:c(a,b)+B_w u\ge0\}|,\notag\\
+ H_k(w,a)&=\max_{b>0}\{N^{-1}F_k(w,a,b)-3(a+b)/2\},\notag\\
+ J(w,a)&=\lim_k H_k(w,a),\qquad J_*(w)=\max_{a>0}J(w,a).
+ \label{period}
+\end{align}
+A list of sloping offsets $b_i$ gives the same volume as its average since any
+zero-sum list is a periodic first difference in $\zeta$. To see the
+price, expand horizontal distances by $1+\epsilon a$ and layer
+spacings by $1+\epsilon(3b_i-a)/2$. The sloping projection increases
+by $\epsilon b_i$, and the relative volume change to first order
+is $3\epsilon(a+\bar b)/2$. These are the conventions of
+\cite[Section 2]{sun}.
+
+Write $D(w)$ for the cyclic frequency of changes of sign,
+$\F$ for the constant word and $\HH$ for the alternating word
+when used as references. Let $Z^{\rm op}(w,a)$ use $k$ steps
+of $w$ and $k+1$ layers. To compare with FCC, visit the internal
+changes of sign from bottom to top and flip all signs above each
+one. In the comparison with HCP visit the repetitions instead.
+At each visit evaluate $b_X(i)$ with the two current halves,
+using \eqref{f} to orient their first signs. A flip alters the
+type only at the visited layer.
+
+\begin{theorem}[Bulk formula]\label{th:bulk}
+Uniformly for $1/30\le a\le2$,
+\begin{equation}\label{op}
+ N^{-1}\log Z^{\rm op}(w,a)-3a/2=H_k(w,a)+O(k^{-1}\log k).
+\end{equation}
+For either reference $X$ and the other type $Y$,
+\begin{equation}\label{bulk}
+ J(X,a)-J(w,a)=\lim_k\frac1k
+ \sum_{i\ {\rm visited}}\big(b_X(i)-b_Y(i)\big).
+\end{equation}
+A maximizing offset $a_w$ lies in the stated interval. At $a=a_w$ the
+right hand side plus $J_*(X)-J(X,a_w)$ equals $J_*(X)-J_*(w)$.
+\end{theorem}
+
+\begin{proof}
+We give details of the boundary comparison and recall the limit
+argument to specify the order of optimization. Allow an individual
+wall to move outwards with the exponential weight fixed as a
+function of displacement. Write $\lambda_E$ for the derivative of
+the log integral with respect to this relaxation. Slicing at the
+face gives the derivative since distinct rows are nonparallel.
+One may first truncate in a ball and pass to the limit by the
+polynomial bounds above and exponential decay. Log concavity in
+the offsets yields
+\begin{equation}\label{slope}
+ \Pr(g_E\ge v)\le e^{-\lambda_E v},\qquad
+ \lambda_E\,\E g_E\le1 .
+\end{equation}
+Horizontal gaps have mean $a$ by translations. On an open stack
+allow a price $\beta_i>0$ in place of $1/2$ on step $i$.
+Relaxing all its walls by $v$ translates the upper portion down
+by $v$ in $\zeta$ and multiplies the integral by $e^{3A\beta_i v}$.
+Translations and $120^\circ$ rotation permute these walls
+transitively. Hence $\lambda_E=\beta_i$ there and at the original
+price every sloping gap has mean at most two.
+
+On the torus the sum of gaps is $3N(a+b)$. The preceding path
+bounds, with the offsets restored, give a polynomial diameter
+bound for bounded offsets. In particular $B_w$ has full rank on
+$\mathcal U$. There is also a uniform bound on the log volume per site at
+bounded offsets. Choose $3N-3$ independent rows after pinning.
+In the coordinates $e\cdot u_h,f\cdot u_h,\zeta$, multiplying each
+row by three clears denominators. Thus the absolute determinant in
+physical coordinates is at least $c^N$ for an absolute $c>0$.
+The selected gaps lie in the simplex of sum at most $3N(a+b)$,
+giving the upper bound by its volume. Small independent pinned
+balls give the lower bound when $a,b$ stay away from zero.
+
+At fixed $a$ the maximum in $b$ is interior. The
+volume vanishes at $b=0$ since all sloping gaps vanish, and grows
+at most polynomially at infinity. The joint maximum is interior
+by the same argument at $a=0$ and by scaling. At an optimum in $b$,
+the sloping derivatives are all $1/2$, by invariance at fixed
+average and the same transitivity within a step.
+Subtract the mean field of the uniform measure. It is vertical
+and constant on each layer by symmetry. The new sloping offsets
+are the mean gaps $b_i\le2$ and the new field has mean zero.
+For $a$ in the stated interval the $b_i$ are also bounded below
+uniformly. Indeed, if $g_E<v$, move one endpoint towards the other
+by $v$ and subtract the common translation. The translated event has unchanged volume,
+violates that wall and fits on relaxing all walls incident to
+the moved site by $v$. Hence the original probability is at most $\exp(v\sum_{\rm incident}\lambda_E)-1$ by concavity, and
+the sum is bounded by \eqref{slope}. Taking $v$ small proves the
+claim. At the joint optimum homogeneity gives $a+b=2(1-1/N)$.
+The horizontal derivatives average $1/2$, so some vertex has
+incident sum at most six. Apply the same argument to a horizontal
+edge there with $v=2a$. Then $e^{12a}-1\ge1/2$ and $a>1/30$.
+
+For completeness, the centred list repeats with the colour period.
+Pin a site in a strip of fixed width along the faces of a cut-open
+period box of side $k$. Pinned volume is $N^{3/2}$ times
+mean-zero volume. In each scalar coordinate the projection from
+the pinned section onto the mean-zero hyperplane has Jacobian
+$N^{-1/2}$, the cosine between the two unit normals. The strip entropy is
+$O(k^2\log k)$ from above by the diameter bound. The log volume
+conditional on the strip is concave, so its value at zero, the
+mean, is at least the full log volume less $O(k^2\log k)$.
+Tile a larger admissible box of side $l$ by these boxes, leaving
+width less than $k$ at each end as needed. Use layer origins in
+$\{0,q,-q\}$ so all label shifts are bounded, and strips wider
+than those shifts. Repeat the centred offsets throughout. Shrink
+the independent zero-strip interiors by $1-1/k$ and fill strips
+and remainder with balls of radius $c/k$ at each free site.
+For small fixed $c$ the offset lower bound ensures feasibility.
+The remainder fraction is $O(k/l)$. Thus
+$\liminf_l H_l\ge H_k-O(k^{-1}\log k)$, proving existence by
+taking a limsup in $k$. The proof works on any compact positive
+$a$ interval. Bound \eqref{slope} gives local equicontinuity
+in $a$ by comparison at a maximizing $b$. This proves convergence
+of the maxima and the assertion about $a_w$.
+
+Finally pin the bottom of the open stack. Record $W_r=u_{k,r}-u_{0,r}$
+at matching physical horizontal positions, relabelling the top
+if needed. The mean is constant and vertical by symmetry, with
+$\zeta$ component $kb$ for some $b>0$. The first-moment bounds
+and polynomial path estimate give $\hc(W)\le O(A\log k)$ for
+differential entropy $\hc$, by comparison with product Laplace
+densities. Write $L(W)$ for the weighted section integral. The
+change from top coordinates to $W$ has Jacobian one. Hence
+\[
+ \log Z^{\rm op}=\hc(W)+\E\log L(W)
+ \le O(A\log k)+\log L(\E W).
+\]
+At the mean, subtract the linear height profile. The section is
+exactly the pinned periodic volume times $e^{-3Nb/2}$, with the
+repeated horizontal indicator equal to its square. Conversely,
+shrink a centred optimal periodic configuration by $1-1/k$,
+add the cumulative $b_i$ to the heights, and perturb the resulting
+copy of the first layer at the top independently in balls of
+radius $c/k$. The volume and price losses together cost at most
+$O(A\log k)$ in the logarithm. This proves \eqref{op}.
+Theorem~\ref{th:layer} now telescopes on the open stack. The
+reference has the same end convention, and \eqref{op} gives
+\eqref{bulk} at fixed period. Adding the change of horizontal offset for the reference gives
+the final equality. In particular, even though FCC has an optimum
+at $a=1$ \cite[Section 2]{sun}, the changes in \eqref{bulk} all
+use the competitor's single value $a_w$ when comparing optima.
+\end{proof}

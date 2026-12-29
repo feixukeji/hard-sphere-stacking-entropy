@@ -1,0 +1,171 @@
+\documentclass[11pt,reqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype,booktabs,tikz}
+\definecolor{ink}{RGB}{21,65,106}
+\definecolor{rust}{RGB}{179,78,32}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A one-layer formula for the stacking entropy of hard spheres},pdfauthor={Xulei Sun}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathrm F}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\Id}{\mathsf{1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\hc}{\mathsf h}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{A one-layer formula for the stacking entropy\\ of hard spheres}
+\author{Xulei Sun\\[2pt]\normalsize Yale University\\
+\normalsize\href{mailto:xulei.sun@yale.edu}{\texttt{xulei.sun@yale.edu}}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\begin{abstract}
+In a close packing of spheres one can change a hexagonal layer into
+a cubic layer by turning the part of the crystal above it through
+half a revolution. We express the resulting gain in linearized
+free volume, on a logarithmic scale, as the difference of two
+Bhattacharyya distances. Both are measured on the layer itself.
+For equal harmonic springs the gain exceeds $0.001122$ per site
+for every pair of semi-infinite stacking sequences. For periodic stacks
+we bound the harmonic entropy gap below by a constant times the
+frequency of hexagonal layers. With linear hard walls and horizontal
+offset in $[1/30,2]$, both distances per site lie between a uniform
+positive constant and $5.519$ for sufficiently large stacks.
+Their ordering remains open. The finite systems sampled give
+positive differences. The upper bound reduces the sufficient
+step height for crystallization from $24.5\,k_BT$ to $5.519\,k_BT$
+for either sign.
+\end{abstract}
+
+\section{Introduction}
+
+Why do hard spheres prefer the face-centred cubic crystal?
+At close packing, a sphere has six neighbours in its own triangular
+layer and three on each side. In hexagonal close packing (HCP)
+the neighbours above and below project onto the same three points.
+In face-centred cubic packing (FCC) the two triangles alternate (Figure~\ref{fig:stars}).
+The two packings have the same density. Even the volume available
+to one sphere with all its neighbours fixed agrees to leading order.
+The difference in entropy comes from collective motion.
+
+Consider the displacements of all the spheres in one layer.
+A fluctuation that fits easily into the half-crystal above may
+leave little room below. Turn the upper half about the vertical
+axis through a site of the layer. A half turn moves the upper triangle to the other
+orientation and leaves all contacts internal to either half unchanged.
+We show that the entropy gain per site of the layer has the form
+\[
+                         b_{\F}-b_{\HH}.
+\]
+Each term measures how well one can distinguish the displacement law
+of the layer from its image under the half turn. With identical
+halves the cubic term measures asymmetry under reflection in the
+layer, and the hexagonal term measures asymmetry under spatial
+inversion. The half turn works also when the two stacking sequences
+are unrelated. The formula is exact for the linear contact
+inequalities at close packing.
+
+With harmonic springs the comparison reduces to an inequality
+between two integrated log determinants of order three. The cubic
+arrangement with identical halves couples vertical and horizontal
+motion. The corresponding contribution in the hexagonal arrangement
+comes entirely from horizontal motion. We prove that the first
+distance is larger, even allowing different stacks on the two sides.
+The proof uses interval bounds on the determinants with an error
+estimate uniform over the two infinite sequences. For hard walls
+we prove that both asymmetries persist per site. The sign of the hard-sphere entropy difference remains open.
+In the six finite stacks sampled in Section~\ref{s:mc} the estimated
+difference is positive. For example, on a $4\times4$ layer with
+three positive steps on either side we find $0.00136$ per site
+with a statistical standard error of $0.00008$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.19]
+\foreach \shiftx/\turn/\lab/\word in {0/0/Hexagonal/ABA,5/180/Cubic/ABC}{
+ \begin{scope}[xshift=\shiftx cm]
+  \foreach \i in {0,60,...,300}{
+   \draw[black!28] (0,0)--(\i:1)--({\i+60}:1);
+   \filldraw[fill=white,draw=black!68] (\i:1) circle (.061);
+  }
+  \fill (0,0) circle (.068);
+  \foreach \i in {30,150,270}{
+   \draw[rust,line width=1.2pt] (\i:.57735) circle (.104);
+   \fill[ink] ({\i+\turn}:.57735) circle (.053);
+  }
+  \node at (0,-1.25) {\small \lab\ ($\word$)};
+ \end{scope}
+}
+\draw[->,thick] (1.46,0) -- (3.54,0) node[midway,above,font=\small] {half turn};
+\end{tikzpicture}
+\caption{The neighbours of a site in layer $B$, seen from above.
+Blue dots lie above the layer and orange rings below it. Only the
+upper crystal turns. The letters indicate the three possible
+horizontal positions of a layer.}
+\label{fig:stars}
+\end{figure}
+
+\paragraph{Earlier work.}
+The high-density analysis of Salsburg and Wood \cite{sw} and of
+Rudd, Salsburg, Yu and Stillinger \cite{rudd} separates the singular
+dependence on density from the finite part of the free energy.
+Stillinger and Salsburg \cite{ss} examined the effect of strain.
+Their one- and two-particle terms favoured HCP and suggested a small
+axial contraction. In the cell-cluster calculation of Koch, Radin
+and Sadun \cite[Table I]{krs}, the partial sum for FCC minus HCP in
+units of $k_B$ per sphere changes from $-0.0023094$ at order four
+to $+0.0011486$ at order five.
+
+Molecular dynamics by Alder, Carter and Young \cite{acy} suggested
+a classical preference for FCC. The Einstein crystal calculation of
+Frenkel and Ladd \cite{fl} gave an interval containing zero.
+At melting, Woodcock's single-occupancy calculation
+\cite{wood,reply} initially gave a free-energy advantage of about
+$0.005\,k_BT$ per sphere for FCC. Bolhuis, Frenkel, Mau and Huse
+\cite{bfmh} obtained $0.0009(2)\,k_BT$. Bruce, Wilding and Ackland
+\cite{bwa} sampled displacements that allow a switch between lattices.
+Mau and Huse \cite{mh} compared several stackings and fitted
+interactions between layers. They found $0.00115(4)$ for the entropy of FCC minus
+HCP at close packing, in units of $k_B$ per sphere. Elser \cite{elser} separated a harmonic
+contribution of $0.001475$ from a correction of $-0.000311(8)$
+by varying the strength of a sticky contact. Noya and Almarza
+\cite{na} used two Einstein crystal methods and studied the
+dependence on size and orientation. For Lennard--Jones interactions,
+Robles-Navarro and collaborators \cite{barlow} recently reported a
+nearly linear dependence of vibrational entropy on the fraction
+of cubic layers.
+
+Here the quantity compared at a single layer is conditional on
+the choice of the two surrounding stacks. A bulk entropy difference
+requires adding such changes with their respective environments.
+This distinction matters for stacks with a long period and only
+two hexagonal layers. It also matters for the application to a
+pair potential \cite{sun}, where a uniform bound per changed layer
+is needed and each competitor can relax its axial spacing.
+
+\input{layer}
+\input{springs}
+\input{walls}
+\input{positive}
+\input{sampling}
+\appendix
+\input{certificate}
+\input{references}
+\end{document}
